@@ -1,6 +1,6 @@
 # zShield
 
-[![Release](https://img.shields.io/badge/release-v1.0.01-2563eb?style=flat-square)](https://github.com/zmaxserver/zShield/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.02-2563eb?style=flat-square)](https://github.com/zmaxserver/zShield/releases)
 [![Downloads](https://img.shields.io/github/downloads/zmaxserver/zShield/total?style=flat-square&color=16a34a)](https://github.com/zmaxserver/zShield/releases)
 ![Rust Sunucu Güvenliği](https://img.shields.io/badge/Rust-Sunucu%20G%C3%BCvenli%C4%9Fi-7c7eb2?style=flat-square&logo=rust&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20x86__64%20%26%20Windows%20x86__64-0284c7?style=flat-square&logo=linux&logoColor=white)

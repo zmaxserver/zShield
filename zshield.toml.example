@@ -11,6 +11,8 @@ api_socket = "/run/zshield/api.sock"
 [database]
 path = "/var/lib/zshield/db/current.zdb"
 update_url = "https://updates.example.com/zdb"
+license_key_file = "/etc/zshield/license.key"
+update_timeout_secs = 30
 public_key_hex = "ED25519_PUBLIC_KEY"
 revoked_key_ids = []
 check_interval_minutes = 60
