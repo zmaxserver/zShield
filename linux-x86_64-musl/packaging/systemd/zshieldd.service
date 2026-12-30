@@ -1,0 +1,33 @@
+[Unit]
+Description=zShield Orkestrator ve Yerel JSON API Servisi (zshieldd)
+After=network-online.target zshield-api.socket
+Requires=zshield-api.socket
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=30
+ExecStart=/usr/sbin/zshieldd --config /etc/zshield/zshield.toml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+User=zshield
+Group=zshield
+StateDirectory=zshield
+LogsDirectory=zshield
+MemoryMax=64M
+CPUQuota=25%
+Nice=5
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+ReadWritePaths=/var/lib/zshield /run/zshield /var/log/zshield
+
+[Install]
+WantedBy=multi-user.target

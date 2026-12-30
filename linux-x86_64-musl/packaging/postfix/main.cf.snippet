@@ -1,0 +1,11 @@
+# Postfix main.cf parcacigi — zMail milter entegrasyonu (docs/modules/zmail.md §2)
+# Soket konumu: /var/spool/postfix/zshield/milter.sock (0660 zshield-mail:postfix)
+# Postfix chroot goreceli yolu: unix:zshield/milter.sock
+
+smtpd_milters = unix:zshield/milter.sock
+non_smtpd_milters = unix:zshield/milter.sock
+milter_protocol = 6
+milter_default_action = accept
+# Not: non_smtpd(8) (PHP mail() / sendmail) yolunda RCPT reddi yapilmaz;
+# zmaild sinir asiminda ve zararlida EOB / quarantine (Postfix hold kuyrugu) kullanir.
+# Dizin hazirlama: install -d -o zshield-mail -g postfix -m 0750 /var/spool/postfix/zshield

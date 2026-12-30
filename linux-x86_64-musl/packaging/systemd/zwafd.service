@@ -1,0 +1,30 @@
+[Unit]
+Description=zWAF Merkezi Web Uygulama Guvenlik Duvari Servisi (zwafd)
+After=network-online.target zscand.service
+Wants=zscand.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=30
+ExecStart=/usr/sbin/zwafd --config /etc/zshield/zshield.toml
+Restart=on-failure
+RestartSec=3
+User=zshield-waf
+Group=zshield
+MemoryMax=128M
+CPUQuota=40%
+Nice=5
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+ReadWritePaths=/run/zshield /var/log/zshield
+
+[Install]
+WantedBy=multi-user.target

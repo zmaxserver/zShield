@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1066" viewBox="0 0 760 1066">
+<title>Email flow inside zShield</title>
+<style>
+svg{--ink:#16202a;--muted:#54636e;--node:#ffffff;--nodeline:#c6d1d9;--band:#f5f7f9;--bandline:#e3e9ed;--ext:#fafbfc;--extline:#8796a1;--accent:#0f6e78;--soft:#e2f1f2;--engine:#0f6e78;--onengine:#ffffff;--onengine2:#d6eef0;--chip:#1c7c86;--core:#1c313d;--oncore:#ffffff;--oncore2:#c3d0d9;--corechip:#314956;--ok:#2b7449;--oksoft:#e8f4ec;--warn:#8a5a06;--warnsoft:#fbf1da;--bad:#a5372b;--badsoft:#fbe9e6;--wire:#6d7c87;--halo:#ffffff}
+@media (prefers-color-scheme:dark){svg{--ink:#e7edf2;--muted:#a8b6c1;--node:#1b252e;--nodeline:#3a4a57;--band:#131b22;--bandline:#26333d;--ext:#161f27;--extline:#8595a1;--accent:#66c5ce;--soft:#12353b;--engine:#115861;--onengine:#ffffff;--onengine2:#cbe9ec;--chip:#1a6d76;--core:#2a3d4b;--oncore:#ffffff;--oncore2:#c6d4dd;--corechip:#3c5364;--ok:#70c597;--oksoft:#142b20;--warn:#dfae4c;--warnsoft:#302713;--bad:#ec9083;--badsoft:#371d1a;--wire:#92a2ae;--halo:#151d24}}
+text{font-family:system-ui,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
+.big{font-size:20px;font-weight:700}
+.h{font-size:16px;font-weight:700}
+.h2{font-size:14.5px;font-weight:700}
+.q{font-size:14px;font-weight:600}
+.d{font-size:13px;fill:var(--muted)}
+.sec{font-size:13px;font-weight:600;fill:var(--muted)}
+.lbl{font-size:12.5px;fill:var(--muted);paint-order:stroke;stroke:var(--halo);stroke-width:5px;stroke-linejoin:round}
+.num{font-size:12.5px;font-weight:700;fill:var(--halo)}
+.on-e{fill:var(--onengine)}.on-e2{fill:var(--onengine2)}.on-c{fill:var(--oncore)}.on-c2{fill:var(--oncore2)}
+.band{fill:var(--band);stroke:var(--bandline)}
+.node{fill:var(--node);stroke:var(--nodeline);stroke-width:1.25}
+.ext{fill:var(--ext);stroke:var(--extline);stroke-width:1.25;stroke-dasharray:5 4}
+.hex{fill:var(--node);stroke:var(--wire);stroke-width:1.5}
+.badge{fill:var(--wire)}
+.tile{fill:var(--soft)}.tile-ok{fill:var(--oksoft)}.tile-warn{fill:var(--warnsoft)}.tile-bad{fill:var(--badsoft)}
+.engine{fill:var(--engine)}.chip{fill:var(--chip)}.core{fill:var(--core)}.cchip{fill:var(--corechip)}
+.ok{fill:var(--oksoft)}.warn{fill:var(--warnsoft)}.bad{fill:var(--badsoft)}
+.bar-ok{fill:var(--ok)}.bar-warn{fill:var(--warn)}.bar-bad{fill:var(--bad)}
+.ic{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic-a{stroke:var(--accent)}.ic-m{stroke:var(--muted)}.ic-e{stroke:var(--onengine)}.ic-c{stroke:var(--oncore)}
+.ic-ok{stroke:var(--ok)}.ic-warn{stroke:var(--warn)}.ic-bad{stroke:var(--bad)}
+.ln{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-linejoin:round}
+.ln-bad{stroke:var(--bad)}
+.ah{fill:var(--wire)}.ah-bad{fill:var(--bad)}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 1L10 5L0 9z"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah-bad" d="M0 1L10 5L0 9z"/></marker><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7.5l8 5.5 8-5.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13.5" r="2.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.500 5.600 12 3z"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.2 7.9-8 9-4.800-1.100-8-4.400-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14.500v2.500"/></symbol><symbol id="i-broom" viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H7l-4-4zM10 9l5 5M9 21h11"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5"/></symbol></defs>
+<path class="ln" d="M260 80 L260 116" marker-end="url(#a)"/>
+<path class="ln" d="M440 156 L500 156" marker-end="url(#a)"/>
+<path class="ln" d="M260 196 L260 236" marker-end="url(#a)"/>
+<path class="ln" d="M440 276 L500 276" marker-end="url(#a)"/>
+<path class="ln" d="M260 316 L260 356" marker-end="url(#a)"/>
+<path class="ln" d="M260 428 L260 464" marker-end="url(#a)"/>
+<path class="ln" d="M260 536 L260 572" marker-end="url(#a)"/>
+<path class="ln" d="M440 612 L500 612" marker-end="url(#a)"/>
+<path class="ln" d="M260 652 L260 696" marker-end="url(#a)"/>
+<path class="ln" d="M260 768 L260 828" marker-end="url(#a)"/>
+<path class="ln" d="M440 868 L470 868 L470 832 L500 832" marker-end="url(#a)"/>
+<path class="ln" d="M440 868 L470 868 L470 904 L500 904" marker-end="url(#a)"/>
+<path class="ln" d="M260 908 L260 952" marker-end="url(#a)"/>
+<rect class="ext" x="80" y="16" width="360" height="64" rx="14"/>
+<use href="#i-mail" class="ic ic-m" x="104" y="37" width="22" height="22"/>
+<text class="h2" x="142" y="44" text-anchor="start">Postfix / Exim</text>
+<text class="d" x="142" y="65" text-anchor="start">queries zMail for the message</text>
+<polygon class="hex" points="80,156 104,116 416,116 440,156 416,196 104,196"/>
+<circle class="badge" cx="116" cy="156" r="12"/>
+<text class="num" x="116" y="160.5" text-anchor="middle">1</text>
+<text class="q" x="274" y="151" text-anchor="middle">Outbound rate limit</text>
+<text class="q" x="274" y="171" text-anchor="middle">exceeded?</text>
+<rect class="warn" x="500" y="126" width="244" height="60" rx="10"/>
+<rect class="bar-warn" x="500" y="126" width="5" height="60" rx="2"/>
+<text class="h2" x="518" y="151" text-anchor="start">Hold</text>
+<text class="d" x="518" y="172" text-anchor="start">pause account and alert</text>
+<polygon class="hex" points="80,276 104,236 416,236 440,276 416,316 104,316"/>
+<circle class="badge" cx="116" cy="276" r="12"/>
+<text class="num" x="116" y="280.5" text-anchor="middle">2</text>
+<text class="q" x="274" y="271" text-anchor="middle">Sender IP on a</text>
+<text class="q" x="274" y="291" text-anchor="middle">blocklist (DNSBL)?</text>
+<rect class="bad" x="500" y="246" width="244" height="60" rx="10"/>
+<rect class="bar-bad" x="500" y="246" width="5" height="60" rx="2"/>
+<text class="h2" x="518" y="271" text-anchor="start">Reject</text>
+<text class="d" x="518" y="292" text-anchor="start">body is never received</text>
+<rect class="node" x="80" y="356" width="360" height="72" rx="12"/>
+<rect class="tile" x="92" y="375" width="34" height="34" rx="9"/>
+<use href="#i-check" class="ic ic-a" x="99" y="382" width="20" height="20"/>
+<text class="h" x="136" y="387" text-anchor="start">zMail: authentication</text>
+<text class="d" x="136" y="409" text-anchor="start">SPF, DKIM, DMARC</text>
+<rect class="node" x="80" y="464" width="360" height="72" rx="12"/>
+<rect class="tile" x="92" y="483" width="34" height="34" rx="9"/>
+<use href="#i-search" class="ic ic-a" x="99" y="490" width="20" height="20"/>
+<text class="h" x="136" y="495" text-anchor="start">zScan: scans attachments</text>
+<text class="d" x="136" y="517" text-anchor="start">filename, double extension, content</text>
+<polygon class="hex" points="80,612 104,572 416,572 440,612 416,652 104,652"/>
+<circle class="badge" cx="116" cy="612" r="12"/>
+<text class="num" x="116" y="616.5" text-anchor="middle">3</text>
+<text class="q" x="274" y="617" text-anchor="middle">Malicious attachment?</text>
+<rect class="bad" x="500" y="582" width="244" height="60" rx="10"/>
+<rect class="bar-bad" x="500" y="582" width="5" height="60" rx="2"/>
+<text class="h2" x="518" y="607" text-anchor="start">Reject</text>
+<text class="d" x="518" y="628" text-anchor="start">or hold and alert</text>
+<rect class="node" x="80" y="696" width="360" height="72" rx="12"/>
+<rect class="tile" x="92" y="715" width="34" height="34" rx="9"/>
+<use href="#i-mail" class="ic ic-a" x="99" y="722" width="20" height="20"/>
+<text class="h" x="136" y="727" text-anchor="start">zMail: spam score</text>
+<text class="d" x="136" y="749" text-anchor="start">zScan rules and Bayes learning</text>
+<polygon class="hex" points="80,868 104,828 416,828 440,868 416,908 104,908"/>
+<circle class="badge" cx="116" cy="868" r="12"/>
+<text class="num" x="116" y="872.5" text-anchor="middle">4</text>
+<text class="q" x="274" y="873" text-anchor="middle">Spam score?</text>
+<rect class="bad" x="500" y="802" width="244" height="60" rx="10"/>
+<rect class="bar-bad" x="500" y="802" width="5" height="60" rx="2"/>
+<text class="h2" x="518" y="827" text-anchor="start">Reject</text>
+<text class="d" x="518" y="848" text-anchor="start">confirmed spam</text>
+<rect class="warn" x="500" y="874" width="244" height="60" rx="10"/>
+<rect class="bar-warn" x="500" y="874" width="5" height="60" rx="2"/>
+<text class="h2" x="518" y="899" text-anchor="start">Mark as spam</text>
+<text class="d" x="518" y="920" text-anchor="start">routed to Spam folder</text>
+<rect class="ok" x="80" y="952" width="360" height="70" rx="10"/>
+<rect class="bar-ok" x="80" y="952" width="5" height="70" rx="2"/>
+<text class="h2" x="98" y="982" text-anchor="start">Deliver</text>
+<text class="d" x="98" y="1003" text-anchor="start">sign outbound mail with DKIM and send</text>
+<text class="d" x="260" y="1052" text-anchor="middle">Every verdict is logged in zShield; critical events trigger zAlert.</text>
+<text class="lbl" x="448" y="147" text-anchor="start">yes</text>
+<text class="lbl" x="270" y="219" text-anchor="start">no</text>
+<text class="lbl" x="448" y="267" text-anchor="start">yes</text>
+<text class="lbl" x="270" y="339" text-anchor="start">no</text>
+<text class="lbl" x="448" y="603" text-anchor="start">yes</text>
+<text class="lbl" x="270" y="677" text-anchor="start">no</text>
+<text class="lbl" x="464" y="826" text-anchor="end">high</text>
+<text class="lbl" x="464" y="920" text-anchor="end">medium</text>
+<text class="lbl" x="270" y="933" text-anchor="start">low</text>
+</svg>

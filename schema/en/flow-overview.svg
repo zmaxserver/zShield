@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="842" viewBox="0 0 1200 842">
+<title>How zShield modules work together</title>
+<style>
+svg{--ink:#16202a;--muted:#54636e;--node:#ffffff;--nodeline:#c6d1d9;--band:#f5f7f9;--bandline:#e3e9ed;--ext:#fafbfc;--extline:#8796a1;--accent:#0f6e78;--soft:#e2f1f2;--engine:#0f6e78;--onengine:#ffffff;--onengine2:#d6eef0;--chip:#1c7c86;--core:#1c313d;--oncore:#ffffff;--oncore2:#c3d0d9;--corechip:#314956;--ok:#2b7449;--oksoft:#e8f4ec;--warn:#8a5a06;--warnsoft:#fbf1da;--bad:#a5372b;--badsoft:#fbe9e6;--wire:#6d7c87;--halo:#ffffff}
+@media (prefers-color-scheme:dark){svg{--ink:#e7edf2;--muted:#a8b6c1;--node:#1b252e;--nodeline:#3a4a57;--band:#131b22;--bandline:#26333d;--ext:#161f27;--extline:#8595a1;--accent:#66c5ce;--soft:#12353b;--engine:#115861;--onengine:#ffffff;--onengine2:#cbe9ec;--chip:#1a6d76;--core:#2a3d4b;--oncore:#ffffff;--oncore2:#c6d4dd;--corechip:#3c5364;--ok:#70c597;--oksoft:#142b20;--warn:#dfae4c;--warnsoft:#302713;--bad:#ec9083;--badsoft:#371d1a;--wire:#92a2ae;--halo:#151d24}}
+text{font-family:system-ui,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
+.big{font-size:20px;font-weight:700}
+.h{font-size:16px;font-weight:700}
+.h2{font-size:14.5px;font-weight:700}
+.q{font-size:14px;font-weight:600}
+.d{font-size:13px;fill:var(--muted)}
+.sec{font-size:13px;font-weight:600;fill:var(--muted)}
+.lbl{font-size:12.5px;fill:var(--muted);paint-order:stroke;stroke:var(--halo);stroke-width:5px;stroke-linejoin:round}
+.num{font-size:12.5px;font-weight:700;fill:var(--halo)}
+.on-e{fill:var(--onengine)}.on-e2{fill:var(--onengine2)}.on-c{fill:var(--oncore)}.on-c2{fill:var(--oncore2)}
+.band{fill:var(--band);stroke:var(--bandline)}
+.node{fill:var(--node);stroke:var(--nodeline);stroke-width:1.25}
+.ext{fill:var(--ext);stroke:var(--extline);stroke-width:1.25;stroke-dasharray:5 4}
+.hex{fill:var(--node);stroke:var(--wire);stroke-width:1.5}
+.badge{fill:var(--wire)}
+.tile{fill:var(--soft)}.tile-ok{fill:var(--oksoft)}.tile-warn{fill:var(--warnsoft)}.tile-bad{fill:var(--badsoft)}
+.engine{fill:var(--engine)}.chip{fill:var(--chip)}.core{fill:var(--core)}.cchip{fill:var(--corechip)}
+.ok{fill:var(--oksoft)}.warn{fill:var(--warnsoft)}.bad{fill:var(--badsoft)}
+.bar-ok{fill:var(--ok)}.bar-warn{fill:var(--warn)}.bar-bad{fill:var(--bad)}
+.ic{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic-a{stroke:var(--accent)}.ic-m{stroke:var(--muted)}.ic-e{stroke:var(--onengine)}.ic-c{stroke:var(--oncore)}
+.ic-ok{stroke:var(--ok)}.ic-warn{stroke:var(--warn)}.ic-bad{stroke:var(--bad)}
+.ln{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-linejoin:round}
+.ln-bad{stroke:var(--bad)}
+.ah{fill:var(--wire)}.ah-bad{fill:var(--bad)}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 1L10 5L0 9z"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah-bad" d="M0 1L10 5L0 9z"/></marker><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7.5l8 5.5 8-5.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13.5" r="2.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.500 5.600 12 3z"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.2 7.9-8 9-4.800-1.100-8-4.400-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14.500v2.500"/></symbol><symbol id="i-broom" viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H7l-4-4zM10 9l5 5M9 21h11"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5"/></symbol></defs>
+<rect class="band" x="8" y="8" width="1184" height="112" rx="16"/>
+<text class="sec" x="24" y="32" text-anchor="start">Connected systems</text>
+<rect class="band" x="8" y="152" width="1184" height="150" rx="16"/>
+<text class="sec" x="24" y="176" text-anchor="start">Ingress modules</text>
+<rect class="band" x="8" y="684" width="1184" height="150" rx="16"/>
+<text class="sec" x="24" y="708" text-anchor="start">Actions and UI</text>
+<path class="ln" d="M156 106 L156 186" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M112 290 L112 356" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M351.2 106 L351.2 186" marker-end="url(#a)"/>
+<path class="ln" d="M307.2 290 L307.2 356" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M546.4 106 L546.4 186" marker-end="url(#a)"/>
+<path class="ln" d="M502.4 290 L502.4 356" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M741.6 106 L741.6 186" marker-end="url(#a)"/>
+<path class="ln" d="M697.6 290 L697.6 356" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M936.8 106 L936.8 186" marker-end="url(#a)"/>
+<path class="ln" d="M892.8 290 L892.8 356" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M1132 106 L1132 186" marker-end="url(#a)"/>
+<path class="ln" d="M1088 290 L1088 356" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M200 528 L200 464" marker-end="url(#a)"/>
+<path class="ln" d="M600 464 L600 528" marker-end="url(#a)"/>
+<path class="ln" d="M200 624 L200 718" marker-end="url(#a)"/>
+<path class="ln" d="M496 624 L496 718" marker-end="url(#a)"/>
+<path class="ln" d="M792 624 L792 718" marker-end="url(#a)"/>
+<path class="ln" d="M1088 624 L1088 718" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect class="ext" x="24" y="42" width="176" height="64" rx="12"/>
+<use href="#i-mail" class="ic ic-m" x="37" y="55" width="18" height="18"/>
+<text class="h2" x="63" y="69" text-anchor="start">Postfix / Exim</text>
+<text class="d" x="37" y="93" text-anchor="start">inbound, outbound mail</text>
+<rect class="node" x="24" y="186" width="176" height="104" rx="12"/>
+<rect class="tile" x="36" y="198" width="34" height="34" rx="9"/>
+<use href="#i-mail" class="ic ic-a" x="43" y="205" width="20" height="20"/>
+<text class="h" x="80" y="220" text-anchor="start">zMail</text>
+<text class="d" x="38" y="254" text-anchor="start">spam, attachment</text>
+<text class="d" x="38" y="272" text-anchor="start">&amp; rate control</text>
+<rect class="ext" x="219.2" y="42" width="176" height="64" rx="12"/>
+<use href="#i-upload" class="ic ic-m" x="232.2" y="55" width="18" height="18"/>
+<text class="h2" x="258.2" y="69" text-anchor="start">Web and FTP</text>
+<text class="d" x="232.2" y="93" text-anchor="start">file uploads</text>
+<rect class="node" x="219.2" y="186" width="176" height="104" rx="12"/>
+<rect class="tile" x="231.2" y="198" width="34" height="34" rx="9"/>
+<use href="#i-folder" class="ic ic-a" x="238.2" y="205" width="20" height="20"/>
+<text class="h" x="275.2" y="220" text-anchor="start">zGuard</text>
+<text class="d" x="233.2" y="254" text-anchor="start">watches new and</text>
+<text class="d" x="233.2" y="272" text-anchor="start">modified files</text>
+<rect class="ext" x="414.4" y="42" width="176" height="64" rx="12"/>
+<use href="#i-code" class="ic ic-m" x="427.4" y="55" width="18" height="18"/>
+<text class="h2" x="453.4" y="69" text-anchor="start">PHP</text>
+<text class="d" x="427.4" y="93" text-anchor="start">running scripts</text>
+<rect class="node" x="414.4" y="186" width="176" height="104" rx="12"/>
+<rect class="tile" x="426.4" y="198" width="34" height="34" rx="9"/>
+<use href="#i-code" class="ic ic-a" x="433.4" y="205" width="20" height="20"/>
+<text class="h" x="470.4" y="220" text-anchor="start">zProactive</text>
+<text class="d" x="428.4" y="254" text-anchor="start">blocks risky calls</text>
+<text class="d" x="428.4" y="272" text-anchor="start">at runtime</text>
+<rect class="ext" x="609.6" y="42" width="176" height="64" rx="12"/>
+<use href="#i-server" class="ic ic-m" x="622.6" y="55" width="18" height="18"/>
+<text class="h2" x="648.6" y="69" text-anchor="start">Web server</text>
+<text class="d" x="622.6" y="93" text-anchor="start">visitor requests</text>
+<rect class="node" x="609.6" y="186" width="176" height="104" rx="12"/>
+<rect class="tile" x="621.6" y="198" width="34" height="34" rx="9"/>
+<use href="#i-globe" class="ic ic-a" x="628.6" y="205" width="20" height="20"/>
+<text class="h" x="665.6" y="220" text-anchor="start">zWAF</text>
+<text class="d" x="623.6" y="254" text-anchor="start">blocks malicious</text>
+<text class="d" x="623.6" y="272" text-anchor="start">HTTP requests</text>
+<rect class="ext" x="804.8" y="42" width="176" height="64" rx="12"/>
+<use href="#i-key" class="ic ic-m" x="817.8" y="55" width="18" height="18"/>
+<text class="h2" x="843.8" y="69" text-anchor="start">Auth logs</text>
+<text class="d" x="817.8" y="93" text-anchor="start">SSH, mail, panel</text>
+<rect class="node" x="804.8" y="186" width="176" height="104" rx="12"/>
+<rect class="tile" x="816.8" y="198" width="34" height="34" rx="9"/>
+<use href="#i-ban" class="ic ic-a" x="823.8" y="205" width="20" height="20"/>
+<text class="h" x="860.8" y="220" text-anchor="start">zDefend</text>
+<text class="d" x="818.8" y="254" text-anchor="start">bans attacking IPs</text>
+<text class="d" x="818.8" y="272" text-anchor="start">with auto TTL</text>
+<rect class="ext" x="1000" y="42" width="176" height="64" rx="12"/>
+<use href="#i-clock" class="ic ic-m" x="1013" y="55" width="18" height="18"/>
+<text class="h2" x="1039" y="69" text-anchor="start">Scheduler</text>
+<text class="d" x="1013" y="93" text-anchor="start">and administrator</text>
+<rect class="node" x="1000" y="186" width="176" height="104" rx="12"/>
+<rect class="tile" x="1012" y="198" width="34" height="34" rx="9"/>
+<use href="#i-check" class="ic ic-a" x="1019" y="205" width="20" height="20"/>
+<text class="h" x="1056" y="220" text-anchor="start">zAudit</text>
+<text class="d" x="1014" y="254" text-anchor="start">audits config and</text>
+<text class="d" x="1014" y="272" text-anchor="start">exposed files</text>
+<rect class="engine" x="8" y="356" width="1184" height="108" rx="16"/>
+<rect class="chip" x="32" y="388" width="44" height="44" rx="11"/>
+<use href="#i-search" class="ic ic-e" x="42" y="398" width="24" height="24"/>
+<text class="big on-e" x="92" y="405" text-anchor="start">zScan: single signature engine</text>
+<text class="d on-e2" x="92" y="430" text-anchor="start">All modules delegate matching here.</text>
+<rect class="chip" x="1070" y="395" width="98" height="30" rx="15"/>
+<text class="d on-e" x="1119" y="415" text-anchor="middle">early exit</text>
+<rect class="chip" x="919" y="395" width="143" height="30" rx="15"/>
+<text class="d on-e" x="990.5" y="415" text-anchor="middle">single copy in RAM</text>
+<rect class="chip" x="761" y="395" width="150" height="30" rx="15"/>
+<text class="d on-e" x="836" y="415" text-anchor="middle">built by zdb-compiler</text>
+<rect class="chip" x="558" y="395" width="195" height="30" rx="15"/>
+<text class="d on-e" x="655.5" y="415" text-anchor="middle">single signature db (.zdb)</text>
+<rect class="core" x="8" y="528" width="1184" height="96" rx="16"/>
+<rect class="cchip" x="32" y="554" width="44" height="44" rx="11"/>
+<use href="#i-shield" class="ic ic-c" x="42" y="564" width="24" height="24"/>
+<text class="big on-c" x="92" y="571" text-anchor="start">zShield: decision &amp; log hub</text>
+<text class="d on-c2" x="92" y="596" text-anchor="start">Policy: report only or quarantine.</text>
+<rect class="cchip" x="1044" y="561" width="124" height="30" rx="15"/>
+<text class="d on-c" x="1106" y="581" text-anchor="middle">DB updates</text>
+<rect class="cchip" x="919" y="561" width="117" height="30" rx="15"/>
+<text class="d on-c" x="977.5" y="581" text-anchor="middle">admin API</text>
+<rect class="cchip" x="820" y="561" width="91" height="30" rx="15"/>
+<text class="d on-c" x="865.5" y="581" text-anchor="middle">event log</text>
+<rect class="node" x="24" y="718" width="264" height="104" rx="12"/>
+<rect class="tile-bad" x="36" y="730" width="34" height="34" rx="9"/>
+<use href="#i-lock" class="ic ic-bad" x="43" y="737" width="20" height="20"/>
+<text class="h" x="80" y="752" text-anchor="start">zQuarantine</text>
+<text class="d" x="38" y="786" text-anchor="start">isolates malicious files;</text>
+<text class="d" x="38" y="804" text-anchor="start">safely restorable</text>
+<rect class="node" x="320" y="718" width="264" height="104" rx="12"/>
+<rect class="tile-ok" x="332" y="730" width="34" height="34" rx="9"/>
+<use href="#i-broom" class="ic ic-ok" x="339" y="737" width="20" height="20"/>
+<text class="h" x="376" y="752" text-anchor="start">zClean</text>
+<text class="d" x="334" y="786" text-anchor="start">removes injected code</text>
+<text class="d" x="334" y="804" text-anchor="start">with backup &amp; check</text>
+<rect class="node" x="616" y="718" width="264" height="104" rx="12"/>
+<rect class="tile-warn" x="628" y="730" width="34" height="34" rx="9"/>
+<use href="#i-bell" class="ic ic-warn" x="635" y="737" width="20" height="20"/>
+<text class="h" x="672" y="752" text-anchor="start">zAlert</text>
+<text class="d" x="630" y="786" text-anchor="start">API table, email, and</text>
+<text class="d" x="630" y="804" text-anchor="start">webhook notifications</text>
+<rect class="node" x="912" y="718" width="264" height="104" rx="12"/>
+<rect class="tile" x="924" y="730" width="34" height="34" rx="9"/>
+<use href="#i-panel" class="ic ic-a" x="931" y="737" width="20" height="20"/>
+<text class="h" x="968" y="752" text-anchor="start">Panel plugin</text>
+<text class="d" x="926" y="786" text-anchor="start">zPanel, Plesk,</text>
+<text class="d" x="926" y="804" text-anchor="start">cPanel, DirectAdmin</text>
+<text class="lbl" x="121" y="333" text-anchor="start">mail &amp; attach</text>
+<text class="lbl" x="316.2" y="333" text-anchor="start">file</text>
+<text class="lbl" x="511.4" y="333" text-anchor="start">PHP code</text>
+<text class="lbl" x="706.6" y="333" text-anchor="start">HTTP req</text>
+<text class="lbl" x="901.8" y="333" text-anchor="start">log line</text>
+<text class="lbl" x="1097" y="333" text-anchor="start">site file</text>
+<text class="lbl" x="165" y="141" text-anchor="start">mail &amp; verdict</text>
+<text class="lbl" x="210" y="501" text-anchor="start">new signatures</text>
+<text class="lbl" x="610" y="501" text-anchor="start">verdict &amp; event log</text>
+<text class="lbl" x="1097" y="660" text-anchor="start">status &amp; cmd</text>
+</svg>

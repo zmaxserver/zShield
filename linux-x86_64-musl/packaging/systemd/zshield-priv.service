@@ -1,0 +1,25 @@
+[Unit]
+Description=zShield Sinirli Yetkili Yardimci Sureci (zshield-priv)
+After=zshield-priv.socket
+Requires=zshield-priv.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/zshield-priv --config /etc/zshield/zshield.toml
+User=root
+Group=root
+MemoryMax=32M
+CPUQuota=20%
+# Yalniz dosya karantina/restore/clean/mail_release icin asgari capability kumesi (08 §2)
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_CHOWN CAP_FOWNER
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+ReadWritePaths=/var/lib/zshield/quarantine /var/log/zshield
+# Site kokleri `zshield-ctl setup` ile uretilen drop-in icinde ReadWritePaths= olarak eklenir.
+
+[Install]
+WantedBy=multi-user.target

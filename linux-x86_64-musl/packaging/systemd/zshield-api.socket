@@ -1,0 +1,14 @@
+[Unit]
+Description=zShield Yerel Yonetim JSON API Soketi (api.sock)
+
+[Socket]
+ListenStream=/run/zshield/api.sock
+SocketUser=root
+SocketGroup=zshield-panel
+SocketMode=0660
+DirectoryMode=0755
+RemoveOnStop=false
+Service=zshieldd.service
+
+[Install]
+WantedBy=sockets.target

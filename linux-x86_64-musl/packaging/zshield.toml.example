@@ -1,0 +1,77 @@
+# zShield Örnek Yapılandırma Dosyası (/etc/zshield/zshield.toml)
+# UTF-8 (BOM yok) — zshield-core::ZShieldConfig::from_toml_str ile tam uyumlu.
+# Not: Üçüncü taraf sohbet botu kanalı yoktur; varsayılan bildirim yerel JSON API / panel tablosudur.
+
+[general]
+log_level = "info"
+data_dir = "/var/lib/zshield"
+quarantine_dir = "/var/lib/zshield/quarantine"
+api_socket = "/run/zshield/api.sock"
+
+[database]
+path = "/var/lib/zshield/db/current.zdb"
+update_url = "https://updates.example.com/zdb"
+public_key_hex = "ED25519_PUBLIC_KEY"
+revoked_key_ids = []
+check_interval_minutes = 60
+byo_clamav_cvd_dir = ""             # Opsiyonel yerel salt-okunur okuma (merkezi pakete gömülmez)
+
+[zscan]
+listen_tcp = ""                     # İsteğe bağlı loopback clamd TCP (kısıtlı komut); boş = kapalı
+listen_unix = "/run/zshield/zshield.sock"
+max_threads = 2
+max_queue = 32
+max_file_size_mb = 15
+max_scan_size_mb = 25
+max_archive_depth = 5
+max_archive_files = 500
+scan_timeout_ms = 5000
+
+[zguard]
+enabled = true
+watch_paths = []                    # Boş = panel adaptörünün doğrulanan site kökleri
+exclude_globs = ["*/cache/*", "*/logs/*"]
+action = "quarantine"               # report | quarantine
+scan_extensions = ["php", "phtml", "php5", "php7", "php8", "phar", "htaccess", "js", "sh"]
+
+[zdefend]
+enabled = true
+backend = "nftables"                # nft komutu kullanılır (libnftnl/GPL yasak)
+ban_table = "inet zshield"
+max_retries = 5
+window_seconds = 300
+ban_duration_seconds = 3600
+whitelist_ips = ["127.0.0.1", "::1"]
+
+[zmail]
+enabled = true
+mode = "report"                     # report | filter
+suspect_threshold = 40              # Spam klasörü (X-Spam-Flag)
+reject_threshold = 80               # SMTP sırasında reddet
+dkim_signing = true
+
+[panel]
+adapter = "auto"                    # auto | zpanel | plesk | cpanel | directadmin | generic
+allowed_roots = ["/var/www/vhosts", "/home"]
+generic_roots = []
+
+[quarantine]
+dir = "/var/lib/zshield/quarantine"
+retention_days = 30
+max_total_mb = 2048
+compress = true
+
+[alerts]
+api_enabled = true                  # GET /v1/alerts ve POST /v1/alerts/{id}/ack (varsayılan)
+cooldown_seconds = 300
+max_queue = 1000
+mask_email_addresses = true
+smtp_enabled = false
+smtp_require_tls = true
+smtp_host = ""
+smtp_port = 587
+smtp_from = "zshield@localhost"
+smtp_to = []
+webhook_enabled = false
+webhook_url = ""
+webhook_secret_env = "ZSHIELD_WEBHOOK_SECRET"

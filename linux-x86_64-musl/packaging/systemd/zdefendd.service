@@ -1,0 +1,31 @@
+[Unit]
+Description=zDefend Brute-Force ve nftables IP Engelleme Servisi
+After=network-online.target systemd-journald.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=30
+ExecStart=/usr/sbin/zdefendd --config /etc/zshield/zshield.toml
+Restart=on-failure
+RestartSec=3
+User=zshield-defend
+Group=zshield
+SupplementaryGroups=systemd-journal
+MemoryMax=96M
+CPUQuota=25%
+Nice=5
+# libnftnl (GPL) baglanmaz; yalniz nft komutu icin CAP_NET_ADMIN verilir (08 K-2)
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+AmbientCapabilities=CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+ReadWritePaths=/var/lib/zshield /run/zshield /var/log/zshield
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=zShield Yetkili Yardimci Soketi (yalniz zshield kullanicisi)
+
+[Socket]
+ListenStream=/run/zshield/priv.sock
+SocketUser=zshield
+SocketGroup=zshield
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=false
+Service=zshield-priv.service
+
+[Install]
+WantedBy=sockets.target

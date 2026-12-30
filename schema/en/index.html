@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>zShield architecture and workflow</title>
+  <meta name="description" content="Flow diagrams showing how zShield modules work together and how uploaded files and emails pass through each check.">
+  <link rel="stylesheet" href="../schema.css">
+</head>
+<body>
+<header class="page-head">
+  <div class="wrap">
+    <h1>zShield architecture and workflow</h1>
+    <p class="lead">Built from scratch for server security and email filtering. To keep CPU and RAM low, cheap checks run first and expensive scanning runs only when needed.</p>
+    <nav aria-label="Diagrams">
+      <ul>
+        <li><a href="#overview">Modules together</a></li>
+        <li><a href="#file">File upload flow</a></li>
+        <li><a href="#email">Email flow</a></li>
+        <li><a href="../index.html" lang="tr">Türkçe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ul class="legend" aria-label="Legend">
+    <li><span class="sw sw-mod" aria-hidden="true"></span>zShield module</li>
+    <li><span class="sw sw-ext" aria-hidden="true"></span>Connected external system</li>
+    <li><span class="sw sw-dec" aria-hidden="true"></span>Decision</li>
+    <li><span class="sw sw-ok" aria-hidden="true"></span>Allow</li>
+    <li><span class="sw sw-warn" aria-hidden="true"></span>Hold or flag</li>
+    <li><span class="sw sw-bad" aria-hidden="true"></span>Block</li>
+  </ul>
+
+  <section aria-labelledby="overview">
+    <h2 id="overview">How do the modules work together?</h2>
+    <figure>
+      <figcaption>All modules delegate pattern matching to a single engine, zScan. Decisions and logs are collected in zShield, which coordinates quarantine, cleanup, and alerts.</figcaption>
+      <div class="diagram" role="region" aria-label="Module workflow diagram" tabindex="0"><img src="flow-overview.svg" width="1200" height="842" decoding="async" alt="Postfix or Exim passes messages to zMail. File uploads go to zGuard, PHP calls to zProactive, web requests to zWAF, auth logs to zDefend, and scheduled checks to zAudit. All delegate matching to the single zScan signature engine. Decisions and events go to zShield, which drives zQuarantine, zClean, zAlert, and panel plugins."></div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="file">
+    <h2 id="file">When a file is uploaded</h2>
+    <figure>
+      <figcaption>Every check has an early exit: the expensive rule engine runs only when a file shows suspicious indicators.</figcaption>
+      <div class="diagram diagram-flow" role="region" aria-label="File flow diagram" tabindex="0"><img src="flow-file.svg" width="760" height="1290" loading="lazy" decoding="async" alt="Unchanged files are not read again. Excluded types pass through. Known hashes return immediately. Files with no pattern hits are clean. Suspicious files go to the rule engine; scores of 40 and above are logged and alerted, and 80 and above are quarantined."></div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="email">
+    <h2 id="email">When an email is received or sent</h2>
+    <figure>
+      <figcaption>Cheap checks come first: messages from blocklisted senders are rejected before reading the body.</figcaption>
+      <div class="diagram diagram-flow" role="region" aria-label="Email flow diagram" tabindex="0"><img src="flow-email.svg" width="760" height="1066" loading="lazy" decoding="async" alt="Outbound mail exceeding rate limits is held. Blocklisted senders are rejected. Sender authentication runs and attachments are scanned by zScan. Based on the spam score, messages are rejected, flagged as spam, or delivered."></div>
+    </figure>
+  </section>
+</main>
+<footer class="page-foot">
+  <div class="wrap">
+    <p><a href="../../README.md">Package overview</a> · <a href="../index.html" lang="tr">Türkçe şema</a></p>
+    <p>zShield v1.0.01 — Compiled packages and architecture diagrams.</p>
+  </div>
+</footer>
+</body>
+</html>

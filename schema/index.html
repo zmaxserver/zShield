@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>zShield çalışma mantığı şeması</title>
+  <meta name="description" content="zShield modüllerinin birlikte nasıl çalıştığını, yüklenen dosyanın ve e-postanın hangi denetimlerden geçtiğini gösteren akış şemaları.">
+  <link rel="stylesheet" href="schema.css">
+</head>
+<body>
+<header class="page-head">
+  <div class="wrap">
+    <h1>zShield çalışma mantığı</h1>
+    <p class="lead">Sunucu güvenliği ve e-posta süzme için sıfırdan yazılan kendi yazılımımız. Az CPU ve RAM için ucuz denetim önce yapılır, pahalı tarama yalnız gerektiğinde çalışır.</p>
+    <nav aria-label="Şemalar">
+      <ul>
+        <li><a href="#genel">Modüller birlikte</a></li>
+        <li><a href="#dosya">Dosya yüklenince</a></li>
+        <li><a href="#eposta">E-posta akışı</a></li>
+        <li><a href="en/index.html" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ul class="legend" aria-label="Şema işaretleri">
+    <li><span class="sw sw-mod" aria-hidden="true"></span>zShield modülü</li>
+    <li><span class="sw sw-ext" aria-hidden="true"></span>Bağlanan dış sistem</li>
+    <li><span class="sw sw-dec" aria-hidden="true"></span>Karar</li>
+    <li><span class="sw sw-ok" aria-hidden="true"></span>Geçer</li>
+    <li><span class="sw sw-warn" aria-hidden="true"></span>Bekletilir veya işaretlenir</li>
+    <li><span class="sw sw-bad" aria-hidden="true"></span>Engellenir</li>
+  </ul>
+
+  <section aria-labelledby="genel">
+    <h2 id="genel">Modüller birlikte nasıl çalışır?</h2>
+    <figure>
+      <figcaption>Bütün modüller eşleştirmeyi tek motora, zScan'e yaptırır. Karar ve kayıt zShield'de toplanır; karantina, temizlik ve bildirim oradan yürür.</figcaption>
+      <div class="diagram" role="region" aria-label="Modül akış şeması" tabindex="0"><img src="akis-genel.svg" width="1200" height="842" decoding="async" alt="Postfix veya Exim iletiyi zMail'e verir. Dosya yüklemesini zGuard, PHP kodunu zProactive, web isteğini zWAF, giriş kayıtlarını zDefend, zamanlanmış denetimi zAudit alır. Hepsi eşleştirmeyi tek imza motoru zScan'e yaptırır. Karar ve kayıt zShield'e gider; zShield, zQuarantine, zClean, zAlert ve panel eklentisine iş verir."></div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="dosya">
+    <h2 id="dosya">Siteye dosya yüklenince</h2>
+    <figure>
+      <figcaption>Her sorudan erken çıkış vardır: pahalı kural motoru yalnız iz bulunan dosyada çalışır.</figcaption>
+      <div class="diagram diagram-flow" role="region" aria-label="Dosya akış şeması" tabindex="0"><img src="akis-dosya.svg" width="760" height="1290" loading="lazy" decoding="async" alt="Değişmemiş dosya okunmaz. Gerekmeyen tür geçilir. Özeti biliniyorsa hemen karar verilir. Desen taraması iz bulmazsa dosya temizdir. İz varsa kural motoru puan verir; 40 ve üstünde zShield kaydedip uyarır, 80 ve üstünde karantinaya aldırır."></div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="eposta">
+    <h2 id="eposta">E-posta gelince veya gönderilince</h2>
+    <figure>
+      <figcaption>Ucuz denetimler önce gelir: kara listedeki gönderenin iletisi hiç taranmaz.</figcaption>
+      <div class="diagram diagram-flow" role="region" aria-label="E-posta akış şeması" tabindex="0"><img src="akis-eposta.svg" width="760" height="1066" loading="lazy" decoding="async" alt="Gönderim sınırını aşan giden ileti bekletilir. Kara listedeki gönderen reddedilir. Kimlik denetimi yapılır, ekler zScan'de taranır. Spam puanına göre ileti reddedilir, spam olarak işaretlenir veya teslim edilir."></div>
+    </figure>
+  </section>
+</main>
+<footer class="page-foot">
+  <div class="wrap">
+    <p>Teknik ayrıntı: <a href="../README.tr.md">Paket ve kurulum özeti</a></p>
+    <p>zShield v1.0.01 — Derlenmiş paket ve mimari şemalar.</p>
+  </div>
+</footer>
+</body>
+</html>

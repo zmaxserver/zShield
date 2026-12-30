@@ -1,0 +1,15 @@
+[Unit]
+Description=zScan clamd Uyumlu ve Ic Tarama Soketleri
+
+[Socket]
+ListenStream=/run/zshield/zshield.sock
+ListenStream=/run/zshield/scan.sock
+SocketUser=root
+SocketGroup=zshield-mail
+SocketMode=0660
+DirectoryMode=0755
+RemoveOnStop=false
+Service=zscand.service
+
+[Install]
+WantedBy=sockets.target

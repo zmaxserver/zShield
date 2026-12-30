@@ -1,0 +1,30 @@
+[Unit]
+Description=zMail E-posta Suzgeci (Postfix Milter ve Exim Spamd)
+After=network-online.target zscand.service
+Wants=zscand.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=30
+ExecStart=/usr/sbin/zmaild --config /etc/zshield/zshield.toml
+Restart=on-failure
+RestartSec=3
+User=zshield-mail
+Group=zshield
+MemoryMax=128M
+CPUQuota=30%
+Nice=5
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+ReadWritePaths=/var/lib/zshield /run/zshield /var/log/zshield /var/spool/postfix/zshield
+
+[Install]
+WantedBy=multi-user.target

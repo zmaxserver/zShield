@@ -1,0 +1,19 @@
+# Exim yapilandirma parcacigi — zScan (clamd) ve zMail (spamd) (docs/modules/zmail.md §2)
+# Exim kullanicisi `zshield-mail` grubuna eklenmelidir: usermod -aG zshield-mail exim
+
+av_scanner = clamd:/run/zshield/zshield.sock
+spamd_address = /run/zshield/spamd.sock
+
+# ACL ornek kullanimi:
+# acl_check_data:
+#   deny    malware   = *
+#           message   = Zararli icerik tespit edildi ($malware_name)
+#
+#   warn    spam      = nobody:true
+#           add_header = X-Spam-Score: $spam_score
+#           add_header = X-Spam-Flag: YES
+#           condition  = ${if >={$spam_score_int}{40}{yes}{no}}
+#
+#   deny    spam      = nobody:true
+#           condition  = ${if >={$spam_score_int}{80}{yes}{no}}
+#           message   = Ileti yuksek spam puani nedeniyle reddedildi ($spam_score)
