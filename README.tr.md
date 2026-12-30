@@ -87,13 +87,13 @@ En az yetki prensibiyle çalışan adaptörler aracılığıyla standart kontrol
 Etkileşimli şema sayfaları: [English](schema/en/index.html) | [Türkçe](schema/index.html)
 
 ### Modüllerin Birlikte Çalışması
-![zShield modülleri birlikte nasıl çalışır](schema/flow-overview.svg)
+![zShield modülleri birlikte nasıl çalışır](schema/akis-genel.svg)
 
 ### Dosya Yükleme Akışı
-![zShield içinde yüklenen dosya akışı](schema/flow-file.svg)
+![zShield içinde yüklenen dosya akışı](schema/akis-dosya.svg)
 
 ### E-posta Akışı
-![zShield içinde e-posta akışı](schema/flow-email.svg)
+![zShield içinde e-posta akışı](schema/akis-eposta.svg)
 
 ---
 
